@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alarm Clock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>⏰ Alarm Clock</h1>
+      <div class="current-time" id="currentTime">00:00:00</div>
+      <div class="current-date" id="currentDate"></div>
+    </header>
+
+    <section class="add-alarm">
+      <h2>新しいアラーム</h2>
+      <div class="alarm-form">
+        <input type="time" id="timeInput" class="time-input" />
+        <input type="text" id="labelInput" class="label-input" placeholder="ラベル (任意)" />
+        <div class="repeat-group">
+          <span class="repeat-label">繰り返し：</span>
+          <label class="day-btn"><input type="checkbox" value="0" />日</label>
+          <label class="day-btn"><input type="checkbox" value="1" />月</label>
+          <label class="day-btn"><input type="checkbox" value="2" />火</label>
+          <label class="day-btn"><input type="checkbox" value="3" />水</label>
+          <label class="day-btn"><input type="checkbox" value="4" />木</label>
+          <label class="day-btn"><input type="checkbox" value="5" />金</label>
+          <label class="day-btn"><input type="checkbox" value="6" />土</label>
+        </div>
+        <button class="add-btn" onclick="addAlarm()">＋ 追加</button>
+      </div>
+    </section>
+
+    <section class="alarm-list">
+      <h2>アラーム一覧</h2>
+      <div id="alarmContainer" class="alarm-container">
+        <p class="empty-msg" id="emptyMsg">アラームがありません</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Ringing overlay -->
+  <div class="ring-overlay" id="ringOverlay" style="display:none;">
+    <div class="ring-box">
+      <div class="ring-icon">⏰</div>
+      <div class="ring-time" id="ringTime"></div>
+      <div class="ring-label" id="ringLabel"></div>
+      <button class="stop-btn" onclick="stopAlarm()">止める</button>
+      <button class="snooze-btn" onclick="snoozeAlarm()">スヌーズ (5分)</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
